@@ -50,37 +50,17 @@
 <style>
   /* This site's own pieces, on top of the shared design system (ds.css) */
 
-  /* Inline code and the code blocks */
-  :not(pre) > code, kbd { padding: 0.1em 0.3em; border: 1px solid var(--line); border-radius: 3px; overflow-wrap: anywhere; }
+  /* Code blocks */
   pre { overflow-x: auto; padding: 1rem 1.1rem; border: 1px solid var(--line); background: var(--band); line-height: 1.5; }
   pre code { font-size: 0.8125rem; }
 
-  /* Hero: waves behind the title, the text on the column 7 axis */
-  .hero { position: relative; padding-top: clamp(3rem, calc(6.7 * var(--vw)), 6rem); }
-  .hero > :not(svg) { position: relative; }
-  .hero__title { margin-top: 1.25rem; }
-  .hero__title > span { display: block; }
-  .hero__facts { margin-top: clamp(2.5rem, calc(5 * var(--vw)), 4.5rem); }
-  .hero__text { margin-top: 2rem; font-size: 1.2rem; line-height: 1.5; }
-  .actions { gap: 0.75rem; margin-top: 1.75rem; }
-
   /* Highlights: six links, three per row on desktop */
-  .index { display: grid; grid-template-columns: subgrid; margin-top: clamp(3rem, calc(6 * var(--vw)), 5rem); }
-  .index > li { grid-column: span 12; border-top: 1px solid var(--line); }
-  .index a { display: block; height: 100%; padding-block: 1rem 1.1rem; text-decoration: none; }
-  .index strong { display: block; font-weight: 650; }
-  .index a:hover strong { text-decoration: underline 2px var(--accent); text-underline-offset: 0.2em; }
-  .index span { color: var(--muted); font-size: var(--t-small); }
-
-  /* Section titles keep their number: the demo banner points to section 01 */
-  main { counter-reset: section; }
-  .sec-head [section-title] { counter-increment: section; }
-  .sec-head [section-title]::before { content: counter(section, decimal-leading-zero); content: counter(section, decimal-leading-zero) / ""; display: block; margin-bottom: 1rem; color: var(--accent); font: 500 var(--t-tag)/1 var(--mono); letter-spacing: 0.08em; }
+  .index { margin-top: clamp(3rem, calc(6 * var(--vw)), 5rem); }
 
   /* Live demo: what the blocked code did */
   .runs > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 1rem; align-items: center; }
   .runs small { grid-column: 1; font: var(--t-tag)/1.5 var(--mono); }
-  .runs output { grid-row: 1 / 3; grid-column: 2; padding: 0.3rem 0.45rem 0.25rem; border: 1px solid var(--line-strong); border-radius: 3px; color: var(--fg); font: 500 0.6875rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+  .runs output { grid-row: 1 / 3; grid-column: 2; color: var(--fg); }
   .runs output.ran { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
   .runs-head { margin-bottom: 0.75rem; }
   .demo__text p + p { margin-top: 1rem; }
@@ -105,26 +85,13 @@
   .row__body li + li { margin-top: 0.4rem; }
   .row__body li::marker { color: var(--accent); }
   .row__body pre { margin-top: 0.75rem; }
-  .row__body .steps { padding: 0; list-style: none; counter-reset: step; }
   .chips .on { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
-
-  .steps > li { position: relative; padding-left: 2.75rem; counter-increment: step; }
-  .steps > li + li { margin-top: 1rem; }
-  .steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 1.75rem; height: 1.75rem; border: 1px solid var(--line-strong); border-radius: 3px; color: var(--fg); font: 500 0.8125rem/1.75rem var(--mono); text-align: center; }
-  .steps strong { color: var(--fg); }
 
   dl.options { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.5rem 1.5rem; margin: 1.5rem 0 0; font-size: var(--t-small); }
   dl.options dt { font: 0.875em/1.7 var(--mono); }
   dl.options dd { margin: 0; color: var(--muted); }
 
-  @media (min-width: 48rem) {
-    .index > li { grid-column: span 6; }
-  }
-
   @media (min-width: 62rem) {
-    .index > li { grid-column: span 4; }
-    .hero__facts { grid-column: 1 / 7; }
-    .hero__text { grid-column: 7 / 12; margin-top: clamp(2.5rem, calc(5 * var(--vw)), 4.5rem); }
     .weight__note { grid-column: 7 / 12; }
     .install .row__body { grid-column: 7 / -1; }
     .rows > li { align-items: start; }
@@ -177,10 +144,10 @@
   <p class="site-header__end" small><a href="https://github.com/corentin-gautier/no-thanks" rel="noopener" target="_blank">GitHub</a></p>
 </header>
 
-<main id="top">
+<main id="top" numbered>
 
   <section class="hero" grid section>
-    <p tag>Free and open source · JavaScript library · WordPress plugin</p>
+    <p class="hero__kicker" tag>Free and open source · JavaScript library · WordPress plugin</p>
     <h1 class="hero__title" display>
       <span>A cookie consent</span>
       <span>banner that weighs</span>
@@ -236,9 +203,9 @@
       <div>
         <p class="runs-head" tag>Blocked code on this page</p>
         <ul class="runs list">
-          <li><strong>Audience measurement</strong><small>data-no-thanks="audience"</small><output id="run-audience">Blocked</output></li>
-          <li><strong>Videos</strong><small>data-no-thanks="videos"</small><output id="run-videos">Blocked</output></li>
-          <li><strong>Advertising</strong><small>data-no-thanks="ads"</small><output id="run-ads">Blocked</output></li>
+          <li><strong>Audience measurement</strong><small>data-no-thanks="audience"</small><output chip id="run-audience">Blocked</output></li>
+          <li><strong>Videos</strong><small>data-no-thanks="videos"</small><output chip id="run-videos">Blocked</output></li>
+          <li><strong>Advertising</strong><small>data-no-thanks="ads"</small><output chip id="run-ads">Blocked</output></li>
         </ul>
       </div>
     </div>
