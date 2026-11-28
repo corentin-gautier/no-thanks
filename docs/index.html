@@ -62,7 +62,7 @@
   .hero__title > span { display: block; }
   .hero__facts { margin-top: clamp(2.5rem, calc(5 * var(--vw)), 4.5rem); }
   .hero__text { margin-top: 2rem; font-size: 1.2rem; line-height: 1.5; }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1.75rem; }
+  .actions { gap: 0.75rem; margin-top: 1.75rem; }
 
   /* Highlights: six links, three per row on desktop */
   .index { display: grid; grid-template-columns: subgrid; margin-top: clamp(3rem, calc(6 * var(--vw)), 5rem); }
@@ -159,14 +159,14 @@
 <a class="skip-link" href="#top">Skip to content</a>
 
 <header class="site-header" grid="band">
-  <a class="wordmark" href="#top">
+  <a class="wordmark" flex="inline center" href="#top">
     <span class="wordmark__mark" aria-hidden="true">
       <svg viewBox="0 0 32 32" width="28" height="28"><circle cx="16" cy="16" r="9" fill="currentColor"/><path d="M10 22 22 10" stroke="var(--accent)" stroke-width="2.5"/></svg>
     </span>
     <span>No Thanks</span>
   </a>
   <nav aria-label="Main">
-    <ul class="nav">
+    <ul class="nav" flex>
       <li><a href="#try">Demo</a></li>
       <li><a href="#weight">Weight</a></li>
       <li><a href="#features">Features</a></li>
@@ -187,16 +187,16 @@
       <span><span mark>3&nbsp;KB</span></span>
     </h1>
     <svg class="hero__waves" data-waves="cookie"></svg>
-    <ul class="hero__facts facts">
+    <ul class="hero__facts facts" flex="wrap">
       <li><span tag>gzipped, CSS included</span><strong>3.3 KB</strong></li>
       <li><span tag>dependencies</span><strong>0</strong></li>
       <li><span tag>license</span><strong>GPL-3.0</strong></li>
     </ul>
     <div class="hero__text">
       <p>No Thanks is a free, open source consent banner: about 3.3 KB gzipped with its CSS, no dependency, and no cookie of its own. Do Not Track and Global Privacy Control count as a refusal. « No thanks » and « OK » weigh the same. For any site, or as a WordPress plugin.</p>
-      <div class="actions">
-        <a class="button" href="#install">Install</a>
-        <a class="button button--ghost" href="#try">Try the banner</a>
+      <div class="actions" flex="wrap center">
+        <a class="button" flex="inline center" href="#install">Install</a>
+        <a class="button button--ghost" flex="inline center" href="#try">Try the banner</a>
       </div>
     </div>
 
@@ -211,10 +211,10 @@
   </section>
 
   <aside class="support" grid="band" band aria-label="Support the project">
-    <div class="support__lead"><svg class="support__cup" viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path fill="currentColor" d="M2.5 5.5h15v7.5a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5z"/><path fill="none" stroke="currentColor" stroke-width="2" d="M17.5 8h1.25a2.75 2.75 0 0 1 0 5.5H17.5"/><path fill="#ff5e5b" d="M10 15c-2-1.3-3.6-2.7-3.6-4.4a1.9 1.9 0 0 1 3.6-.9 1.9 1.9 0 0 1 3.6.9c0 1.7-1.6 3.1-3.6 4.4z"/></svg><p subtitle>Enjoying No Thanks?</p></div>
+    <div class="support__lead" flex="center"><svg class="support__cup" viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path fill="currentColor" d="M2.5 5.5h15v7.5a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5z"/><path fill="none" stroke="currentColor" stroke-width="2" d="M17.5 8h1.25a2.75 2.75 0 0 1 0 5.5H17.5"/><path fill="#ff5e5b" d="M10 15c-2-1.3-3.6-2.7-3.6-4.4a1.9 1.9 0 0 1 3.6-.9 1.9 1.9 0 0 1 3.6.9c0 1.7-1.6 3.1-3.6 4.4z"/></svg><p subtitle>Enjoying No Thanks?</p></div>
     <div class="support__body">
       <p>No Thanks is free and open source. If it lightens your pages, you can support its development with a coffee on Ko-fi. Thank you!</p>
-      <a class="button" href="https://ko-fi.com/corentingautier" rel="noopener" target="_blank">Support me on Ko-fi →</a>
+      <a class="button" flex="inline center" href="https://ko-fi.com/corentingautier" rel="noopener" target="_blank">Support me on Ko-fi →</a>
     </div>
   </aside>
 
@@ -229,8 +229,8 @@
         <p>Blocked code sits in <code>&lt;template data-no-thanks="videos"&gt;</code>. It stays inert until its purpose is allowed, then runs in place.</p>
         <p>Once the banner is closed, the round button in the corner shows the state and reopens it. Any link to <code>#no-thanks</code> does too. Taking a purpose back clears its cookies and reloads the page.</p>
         <p>With Do Not Track or Global Privacy Control on, you got a short notice instead, and nothing ran.</p>
-        <div class="actions">
-          <a class="button" href="#no-thanks">Open the banner</a>
+        <div class="actions" flex="wrap center">
+          <a class="button" flex="inline center" href="#no-thanks">Open the banner</a>
         </div>
       </div>
       <div>
@@ -278,9 +278,9 @@
 
     <ul class="rows">
       <li id="banner">
-        <div class="row__head"><svg width="64" height="64" data-sign="design"></svg><h3 class="row__title">A small card, two equal buttons</h3></div>
+        <div class="row__head" flex="center"><svg width="64" height="64" data-sign="design"></svg><h3 class="row__title">A small card, two equal buttons</h3></div>
         <div class="row__body">
-          <ul class="chips"><li>Design</li><li>Accessibility</li></ul>
+          <ul class="chips" flex="wrap"><li>Design</li><li>Accessibility</li></ul>
           <p>A 340 px card in a corner: a title, the message with an optional « Learn more » link, then « No thanks » and « OK » side by side, same size, same weight.</p>
           <ul>
             <li>On a first visit it never takes the focus. Reopened from a link it does, and <kbd>Escape</kbd> closes it.</li>
@@ -290,26 +290,26 @@
       </li>
 
       <li id="corner">
-        <div class="row__head"><svg width="64" height="64" data-sign="ripple"></svg><h3 class="row__title">A corner button to change your mind</h3></div>
+        <div class="row__head" flex="center"><svg width="64" height="64" data-sign="ripple"></svg><h3 class="row__title">A corner button to change your mind</h3></div>
         <div class="row__body">
-          <ul class="chips"><li>Design</li></ul>
+          <ul class="chips" flex="wrap"><li>Design</li></ul>
           <p>Once the banner is closed, a small round button stays in the corner. A green check when everything is allowed, an amber dash when only some purposes are, crossed out otherwise. Its text slides out on hover or focus, and a click reopens the banner.</p>
         </div>
       </li>
 
       <li id="dnt">
-        <div class="row__head"><svg width="64" height="64" data-sign="hexagon"></svg><h3 class="row__title">Do Not Track and Global Privacy Control</h3></div>
+        <div class="row__head" flex="center"><svg width="64" height="64" data-sign="hexagon"></svg><h3 class="row__title">Do Not Track and Global Privacy Control</h3></div>
         <div class="row__body">
-          <ul class="chips"><li>Privacy</li><li class="on">Automatic</li></ul>
+          <ul class="chips" flex="wrap"><li>Privacy</li><li class="on">Automatic</li></ul>
           <p>When the browser sends either signal, it is an answer: nothing runs and no banner asks. On the first visit only, a short notice says so for 6 seconds, then fades out (paused while hovered or focused).</p>
           <p>An explicit choice still wins: reopened, the banner offers « Allow anyway ».</p>
         </div>
       </li>
 
       <li id="purposes">
-        <div class="row__head"><svg width="64" height="64" data-sign="diamond"></svg><h3 class="row__title">Consent by purpose</h3></div>
+        <div class="row__head" flex="center"><svg width="64" height="64" data-sign="diamond"></svg><h3 class="row__title">Consent by purpose</h3></div>
         <div class="row__body">
-          <ul class="chips"><li>Privacy</li></ul>
+          <ul class="chips" flex="wrap"><li>Privacy</li></ul>
           <p>Audience, videos, ads: choices are by purpose, never by cookie. That is what the CNIL asks, and a list of cookies only weighs the page and tires the visitor.</p>
           <ul>
             <li>One click on « OK » or « No thanks » still decides everything. « Choose » shows one switch per purpose, all off.</li>
@@ -320,9 +320,9 @@
       </li>
 
       <li id="storage">
-        <div class="row__head"><svg width="64" height="64" data-sign="leaf"></svg><h3 class="row__title">No cookie, and a clean refusal</h3></div>
+        <div class="row__head" flex="center"><svg width="64" height="64" data-sign="leaf"></svg><h3 class="row__title">No cookie, and a clean refusal</h3></div>
         <div class="row__body">
-          <ul class="chips"><li>Privacy</li></ul>
+          <ul class="chips" flex="wrap"><li>Privacy</li></ul>
           <p>The choice is kept in <code>localStorage</code> for 6 months, and asked again when the trackers change. Scripts that already ran cannot be unloaded, so refusing after agreeing deletes the trackers' cookies and reloads the page.</p>
         </div>
       </li>
@@ -339,9 +339,9 @@
 
     <ul class="rows">
       <li id="wordpress">
-        <div class="row__head"><svg width="64" height="64" data-sign="wordpress"></svg><h3 class="row__title">WordPress plugin</h3></div>
+        <div class="row__head" flex="center"><svg width="64" height="64" data-sign="wordpress"></svg><h3 class="row__title">WordPress plugin</h3></div>
         <div class="row__body">
-          <ul class="chips"><li>WordPress</li></ul>
+          <ul class="chips" flex="wrap"><li>WordPress</li></ul>
           <ol class="steps">
             <li>
               <p><strong>Install with Composer</strong>, from the author's Composer repository.</p>
@@ -363,9 +363,9 @@ composer require cgsoft/no-thanks</code></pre>
       </li>
 
       <li id="any-site">
-        <div class="row__head"><svg width="64" height="64" data-sign="triangle"></svg><h3 class="row__title">Any site</h3></div>
+        <div class="row__head" flex="center"><svg width="64" height="64" data-sign="triangle"></svg><h3 class="row__title">Any site</h3></div>
         <div class="row__body">
-          <ul class="chips"><li>JavaScript</li></ul>
+          <ul class="chips" flex="wrap"><li>JavaScript</li></ul>
           <p><code>npm install no-thanks.js</code>, or from a CDN: <code>https://cdn.jsdelivr.net/npm/no-thanks.js/dist/no-thanks.js</code> and <code>.css</code>. With several purposes, use <code>no-thanks-purposes.js</code> and <code>.css</code>.</p>
           <pre><code>&lt;link rel="stylesheet" href="dist/no-thanks.css"&gt;
 &lt;script&gt;
@@ -398,9 +398,9 @@ composer require cgsoft/no-thanks</code></pre>
       </li>
 
       <li id="api">
-        <div class="row__head"><svg width="64" height="64" data-sign="sun"></svg><h3 class="row__title">API</h3></div>
+        <div class="row__head" flex="center"><svg width="64" height="64" data-sign="sun"></svg><h3 class="row__title">API</h3></div>
         <div class="row__body">
-          <ul class="chips"><li>JavaScript</li></ul>
+          <ul class="chips" flex="wrap"><li>JavaScript</li></ul>
           <pre><code>noThanks.open();                       // reopens the banner
 noThanks.consent;                      // true when everything is allowed
 noThanks.allows('videos');             // one purpose
