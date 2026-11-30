@@ -1,7 +1,7 @@
 <?php
 // Checks of the plugin's PHP logic against minimal WordPress stubs: php test/plugin.php
 define('ABSPATH', '/');
-$GLOBALS['opt'] = []; $GLOBALS['actions'] = []; $GLOBALS['raw'] = true;
+$GLOBALS['opt'] = []; $GLOBALS['opts'] = ['date_format' => 'Y-m-d', 'time_format' => 'H:i']; $GLOBALS['actions'] = []; $GLOBALS['raw'] = true;
 function add_action($h, $f, $p = 10) { $GLOBALS['actions'][$h][] = $f; }
 function add_filter($h, $f, $p = 10) {}
 function apply_filters($h, $v) { return $v; }
@@ -13,7 +13,10 @@ function wp_kses($s) { return $s; } function wp_kses_post($s) { return $s; }
 function sanitize_text_field($s) { return trim(strip_tags((string) $s)); }
 function sanitize_key($s) { return preg_replace('/[^a-z0-9_\-]/', '', strtolower((string) $s)); }
 function sanitize_title($s) { return trim(preg_replace('/[^a-z0-9]+/', '-', strtolower($s)), '-'); }
-function get_option($k, $d = []) { return $GLOBALS['opt'] ?: $d; }
+function get_option($k, $d = []) { return 'no_thanks' === $k ? ($GLOBALS['opt'] ?: $d) : ($GLOBALS['opts'][$k] ?? $d); }
+function update_option($k, $v) { $GLOBALS['opts'][$k] = $v; }
+function register_activation_hook() {} function switch_to_locale() { return false; } function get_locale() { return 'en_US'; }
+function wp_date($f, $t) { return date('Y-m-d', $t); }
 function get_privacy_policy_url() { return '/privacy'; }
 function current_user_can() { return $GLOBALS['raw']; }
 function wp_json_encode($v) { return json_encode($v); }
@@ -82,4 +85,16 @@ $check('privacy: placeholder for the other purpose', str_contains($GLOBALS['priv
 ob_start(); no_thanks_settings_page(); $page = ob_get_clean();
 $check('settings: one block per purpose plus a new one', substr_count($page, 'class="no-thanks-purpose') === 3);
 $check('settings: template hint', str_contains($page, 'data-no-thanks=&quot;audience&quot;'));
+
+// History: one version per revision change, with the scripts
+$GLOBALS['opts'] = ['date_format' => 'Y-m-d', 'time_format' => 'H:i'];
+no_thanks_record(); no_thanks_record();
+$h = no_thanks_history();
+$check('history: first version recorded once', count($h) === 1 && $h[0]['revision'] === $cfg['revision'] && str_contains($h[0]['purposes'][0]['head'], 'matomo'));
+$GLOBALS['opt']['message'] = 'Hello';
+no_thanks_record();
+$h = no_thanks_history();
+$check('history: a new message adds a version', count($h) === 2 && $h[1]['message'] === 'Hello' && $h[1]['revision'] !== $h[0]['revision']);
+ob_start(); no_thanks_settings_page(); $page = ob_get_clean();
+$check('history: shown newest first', strpos($page, $h[1]['revision']) < strpos($page, $h[0]['revision']) && str_contains($page, htmlspecialchars('<script src="https://cdn.matomo.cloud/x.js"></script>')));
 exit($failed ? 1 : 0);

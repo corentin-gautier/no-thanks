@@ -25,7 +25,7 @@ add_action( 'wp_enqueue_scripts', function () {
 
 	$config = apply_filters( 'no_thanks_config', [
 		// New trackers, purposes or message ask the visitors again
-		'revision' => substr( md5( $options['message'] . wp_json_encode( $options['purposes'] ) ), 0, 8 ),
+		'revision' => no_thanks_revision( $options ),
 		'purposes' => array_map( fn( $p ) => [
 			'id'          => $p['id'],
 			'label'       => $p['label'],

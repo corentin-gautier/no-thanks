@@ -1,9 +1,10 @@
 ---
 id: TASK-2
 title: 'Consent proof: keep a history of the banner versions'
-status: To decide
+status: Done
 assignee: []
 created_date: '2026-11-23T23:12:35Z'
+updated_date: '2026-11-30T02:12:58Z'
 labels: []
 dependencies: []
 ordinal: 2000

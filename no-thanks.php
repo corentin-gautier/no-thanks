@@ -18,6 +18,9 @@ define( 'NO_THANKS_VERSION', '0.1.5' );
 require __DIR__ . '/lib/settings.php';
 require __DIR__ . '/lib/front.php';
 require __DIR__ . '/lib/privacy.php';
+require __DIR__ . '/lib/history.php';
+
+register_activation_hook( __FILE__, 'no_thanks_record' );
 
 add_action( 'init', function () {
 	load_plugin_textdomain( 'no-thanks', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
@@ -89,6 +92,14 @@ function no_thanks_options(): array {
 		$options[ $key ] = ( $saved[ $key ] ?? '' ) ?: $default;
 	}
 	return $options;
+}
+
+/**
+ * The banner's version: a hash of the message and the purposes with their scripts. Visitors keep it
+ * with their choice, and a new one asks them again.
+ */
+function no_thanks_revision( array $options ): string {
+	return substr( md5( $options['message'] . wp_json_encode( $options['purposes'] ) ), 0, 8 );
 }
 
 /**

@@ -131,6 +131,8 @@ function no_thanks_settings_page(): void {
 		.no-thanks-purpose.is-new { border-style: dashed; background: #f6f7f7; }
 		.no-thanks-purpose h3 { display: flex; justify-content: space-between; }
 		.no-thanks-purpose h3 code { font-weight: 400; }
+		.no-thanks-history { max-width: 960px; }
+		.no-thanks-history pre { max-height: 12em; overflow: auto; white-space: pre-wrap; }
 	</style>
 	<div class="wrap">
 		<h1>No Thanks</h1>
@@ -226,6 +228,8 @@ function no_thanks_settings_page(): void {
 			</table>
 			<?php submit_button(); ?>
 		</form>
+
+		<?php no_thanks_history_section(); ?>
 	</div>
 	<?php
 }
