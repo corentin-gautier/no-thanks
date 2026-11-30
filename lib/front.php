@@ -11,10 +11,11 @@ add_action( 'wp_enqueue_scripts', function () {
 	}
 
 	$options = no_thanks_options();
+	$asked   = no_thanks_asked( $options['purposes'] );
 	$dir     = plugin_dir_path( __DIR__ ) . 'dist/';
 
 	// The build with purposes only when there is a choice to make between them
-	$build = count( $options['purposes'] ) > 1 ? 'no-thanks-purposes' : 'no-thanks';
+	$build = count( $asked ) > 1 ? 'no-thanks-purposes' : 'no-thanks';
 
 	// About 1 KB gzipped: inlined rather than one more request
 	wp_register_style( 'no-thanks', false, [], NO_THANKS_VERSION );
@@ -30,7 +31,7 @@ add_action( 'wp_enqueue_scripts', function () {
 			'id'          => $p['id'],
 			'label'       => $p['label'],
 			'description' => $p['description'],
-		], $options['purposes'] ),
+		], $asked ),
 		'texts'    => [
 			'label'        => $options['label'],
 			'message'      => $options['message'],
@@ -53,11 +54,17 @@ add_action( 'wp_enqueue_scripts', function () {
 } );
 
 /**
- * Prints each purpose's blocked HTML for a spot (`head` or `body`): inert in a <template> until the visitor agrees to it.
+ * Prints each purpose's HTML for a spot (`head` or `body`): inert in a <template> until the visitor agrees
+ * to it, as is when the purpose is exempt from consent.
  */
 function no_thanks_print( string $spot ): void {
 	foreach ( no_thanks_options()['purposes'] as $p ) {
-		if ( '' !== trim( $p[ $spot ] ) ) {
+		if ( '' === trim( $p[ $spot ] ) ) {
+			continue;
+		}
+		if ( $p['exempt'] ) {
+			echo $p[ $spot ], "\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- scripts saved by an admin with unfiltered_html
+		} else {
 			printf( "<template data-no-thanks=\"%s\">\n%s\n</template>\n", esc_attr( $p['id'] ), $p[ $spot ] ); // phpcs:ignore WordPress.Security.EscapeOutput -- scripts saved by an admin with unfiltered_html
 		}
 	}

@@ -22,7 +22,7 @@ function current_user_can() { return $GLOBALS['raw']; }
 function wp_json_encode($v) { return json_encode($v); }
 function plugin_basename($f) { return 'no-thanks/no-thanks.php'; }
 function load_plugin_textdomain() {} function register_setting() {} function settings_fields() {} function submit_button() {} function wp_editor() {}
-function disabled($c) { if ($c) echo ' disabled'; }
+function checked($c) { if ($c) echo ' checked'; } function disabled($c) { if ($c) echo ' disabled'; }
 function wp_add_privacy_policy_content($n, $c) { $GLOBALS['privacy'] = $c; }
 $root = dirname(__DIR__);
 require $root . '/no-thanks.php';
@@ -85,6 +85,28 @@ $check('privacy: placeholder for the other purpose', str_contains($GLOBALS['priv
 ob_start(); no_thanks_settings_page(); $page = ob_get_clean();
 $check('settings: one block per purpose plus a new one', substr_count($page, 'class="no-thanks-purpose') === 3);
 $check('settings: template hint', str_contains($page, 'data-no-thanks=&quot;audience&quot;'));
+
+// Exempt purpose: printed as is, left out of the banner and its revision
+$saved = $GLOBALS['opt'];
+$in3 = $in; $in3['purposes'][1] += ['head' => '']; $in3['purposes'][1]['head'] = '<script>stats()</script>'; $in3['purposes'][1]['exempt'] = '1';
+$GLOBALS['opt'] = no_thanks_sanitize($in3);
+$o = no_thanks_options();
+$check('exempt: saved', $o['purposes'][1]['exempt'] === true && $o['purposes'][0]['exempt'] === false);
+$rev = no_thanks_revision($o);
+$in4 = $in3; $in4['purposes'][1]['head'] = '<script>stats(2)</script>';
+$GLOBALS['opt'] = no_thanks_sanitize($in4);
+$check('exempt: its scripts left out of the revision', no_thanks_revision(no_thanks_options()) === $rev);
+$GLOBALS['opt'] = no_thanks_sanitize($in3);
+ob_start(); no_thanks_print('head'); $out = ob_get_clean();
+$check('exempt: printed without template', str_contains($out, "<script>stats()</script>") && !str_contains($out, 'data-no-thanks="vid-os-youtube"'));
+foreach ($GLOBALS['actions']['wp_enqueue_scripts'] as $f) $f();
+$c3 = json_decode(substr($GLOBALS['inline'], strlen('window.noThanksConfig = '), -1), true);
+$check('exempt: left out of the banner', !in_array('vid-os-youtube', array_column($c3['purposes'], 'id'), true) && count($c3['purposes']) === 2);
+$check('exempt: privacy opt-out', str_contains(no_thanks_privacy_text(), '[opt-out link]'));
+$in3['purposes'][0]['exempt'] = $in3['purposes'][2]['exempt'] = '1';
+$GLOBALS['opt'] = no_thanks_sanitize($in3);
+$check('exempt: no banner when all are exempt', !no_thanks_active());
+$GLOBALS['opt'] = $saved;
 
 // History: one version per revision change, with the scripts
 $GLOBALS['opts'] = ['date_format' => 'Y-m-d', 'time_format' => 'H:i'];

@@ -72,7 +72,7 @@ function no_thanks_history_section(): void {
 						<?php echo wp_kses_post( $v['message'] ); ?>
 						<?php foreach ( $v['purposes'] as $p ) : ?>
 							<details>
-								<summary><?php echo esc_html( $p['label'] ); ?> <code><?php echo esc_html( $p['id'] ); ?></code></summary>
+								<summary><?php echo esc_html( $p['label'] ); ?> <code><?php echo esc_html( $p['id'] ); ?></code><?php echo ! empty( $p['exempt'] ) ? ' — ' . esc_html__( 'exempt from consent', 'no-thanks' ) : ''; ?></summary>
 								<?php if ( '' !== $p['description'] ) : ?>
 									<p><?php echo esc_html( $p['description'] ); ?></p>
 								<?php endif; ?>

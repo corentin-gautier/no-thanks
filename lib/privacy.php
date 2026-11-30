@@ -33,6 +33,10 @@ function no_thanks_privacy_text(): string {
 	foreach ( $purposes as $purpose ) {
 		$scripts = $purpose['head'] . $purpose['body'];
 		$label   = '<strong>' . esc_html( $purpose['label'] ) . '</strong>';
+		if ( $purpose['exempt'] ) {
+			/* translators: %s: purpose. */
+			$label = sprintf( __( '%s (without consent, to opt out: [opt-out link])', 'no-thanks' ), $label );
+		}
 		$found   = [];
 		foreach ( no_thanks_known_services() as $needle => [ $name, $url ] ) {
 			if ( false !== stripos( $scripts, $needle ) && ! isset( $found[ $name ] ) ) {
@@ -58,6 +62,9 @@ function no_thanks_privacy_text(): string {
 		. esc_html__( 'This site only uses trackers (cookies and similar technologies) with your consent: none is set before you answer, and refusing is as easy as accepting.', 'no-thanks' ) . '</p>'
 		. $p( esc_html__( 'Your answer is kept in your browser for 6 months (in its local storage, not in a cookie); we then ask again. If your browser asks not to be tracked (Do Not Track or Global Privacy Control), we take it as a refusal.', 'no-thanks' ) )
 		. $p( esc_html__( 'You can change your mind at any time with the cookie button in the corner of each page. When you withdraw your consent, the trackers’ cookies are deleted.', 'no-thanks' ) )
+		. ( array_filter( array_column( $purposes, 'exempt' ) )
+			? $p( esc_html__( 'One exception: some audience measurement runs without consent, as the CNIL allows: it only produces anonymous statistics for this site, is not shared nor combined with other data, and its cookies last 13 months at most. You can opt out of it at any time with the link given next to it.', 'no-thanks' ) )
+			: '' )
 		. $p( count( $purposes ) > 1
 			? esc_html__( 'Trackers this site may use, by purpose (you can accept each purpose on its own):', 'no-thanks' )
 			: esc_html__( 'Trackers this site may use:', 'no-thanks' ) )

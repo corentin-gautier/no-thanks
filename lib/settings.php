@@ -58,9 +58,11 @@ function no_thanks_sanitize( $input ): array {
 	foreach ( (array) ( $input['purposes'] ?? [] ) as $p ) {
 		$id    = sanitize_key( $p['id'] ?? '' );
 		$label = sanitize_text_field( $p['label'] ?? '' );
-		$keep  = $before[ $id ] ?? [ 'head' => '', 'body' => '' ];
+		$keep  = $before[ $id ] ?? [ 'head' => '', 'body' => '', 'exempt' => false ];
 		$head  = $raw ? trim( $p['head'] ?? '' ) : $keep['head'];
 		$body  = $raw ? trim( $p['body'] ?? '' ) : $keep['body'];
+		// Exempt scripts run without a template: same right as pasting them
+		$p['exempt'] = $raw ? ! empty( $p['exempt'] ) : $keep['exempt'];
 		if ( '' === $label . $head . $body ) {
 			continue;
 		}
@@ -76,6 +78,7 @@ function no_thanks_sanitize( $input ): array {
 			'description' => sanitize_text_field( $p['description'] ?? '' ),
 			'head'        => $head,
 			'body'        => $body,
+			'exempt'      => ! empty( $p['exempt'] ),
 		];
 	}
 	foreach ( [ 'message', 'dnt' ] as $key ) {
@@ -145,7 +148,7 @@ function no_thanks_settings_page(): void {
 			<p><?php esc_html_e( 'One block per purpose. With one purpose the banner asks once; with several, visitors can also choose purpose by purpose. Fill in the empty block to add a purpose, empty a block to remove it.', 'no-thanks' ); ?></p>
 			<?php
 			// The saved purposes, then an empty one to add
-			$blocks = array_merge( $o['purposes'], [ [ 'id' => '', 'label' => '', 'description' => '', 'head' => '', 'body' => '' ] ] );
+			$blocks = array_merge( $o['purposes'], [ [ 'id' => '', 'label' => '', 'description' => '', 'head' => '', 'body' => '', 'exempt' => false ] ] );
 			foreach ( $blocks as $i => $p ) :
 				$name = "no_thanks[purposes][$i]";
 				$slug = "no-thanks-$i";
@@ -170,6 +173,13 @@ function no_thanks_settings_page(): void {
 								<p class="description"><?php esc_html_e( 'Shown under its switch: the services and what they do.', 'no-thanks' ); ?></p>
 							</td>
 						</tr>
+						<tr>
+							<th scope="row"><?php esc_html_e( 'Exempt from consent', 'no-thanks' ); ?></th>
+							<td>
+								<label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[exempt]" value="1" <?php checked( $p['exempt'] ); ?> <?php disabled( ! $raw ); ?>> <?php esc_html_e( 'Runs without asking, left out of the banner', 'no-thanks' ); ?></label>
+								<p class="description"><?php esc_html_e( 'Only for audience measurement set up under the CNIL exemption conditions (e.g. Matomo: anonymised IP, no cross-site tracking, cookies kept 13 months at most) with an opt-out offered in the privacy policy.', 'no-thanks' ); ?></p>
+							</td>
+						</tr>
 						<?php foreach ( [ 'head' => __( 'Scripts in the head', 'no-thanks' ), 'body' => __( 'Scripts at the end of the page', 'no-thanks' ) ] as $key => $label ) : ?>
 							<tr>
 								<th scope="row"><label for="<?php echo esc_attr( "$slug-$key" ); ?>"><?php echo esc_html( $label ); ?></label></th>
@@ -177,7 +187,7 @@ function no_thanks_settings_page(): void {
 									<textarea id="<?php echo esc_attr( "$slug-$key" ); ?>" class="large-text code no-thanks-code" rows="4" name="<?php echo esc_attr( $name . "[$key]" ); ?>" <?php disabled( ! $raw ); ?>><?php echo esc_textarea( $p[ $key ] ); ?></textarea>
 									<?php if ( 'head' === $key ) : ?>
 										<p class="description"><?php esc_html_e( 'Paste the code as the service gives it. It only runs once the visitor agrees.', 'no-thanks' ); ?></p>
-									<?php elseif ( '' !== $p['id'] ) : ?>
+									<?php elseif ( '' !== $p['id'] && ! $p['exempt'] ) : ?>
 										<p class="description">
 											<?php
 											/* translators: %s: HTML code example. */

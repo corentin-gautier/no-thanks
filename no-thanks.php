@@ -61,10 +61,11 @@ function no_thanks_defaults(): array {
 }
 
 /**
- * The purposes: id, label, description and the scripts each one holds back. Settings saved before
- * purposes existed (`head`, `body`) become one « Audience measurement » purpose.
+ * The purposes: id, label, description, the scripts each one holds back, and whether it is exempt from
+ * consent (it then runs without asking). Settings saved before purposes existed (`head`, `body`) become
+ * one « Audience measurement » purpose.
  *
- * @return list<array{id: string, label: string, description: string, head: string, body: string}>
+ * @return list<array{id: string, label: string, description: string, head: string, body: string, exempt: bool}>
  */
 function no_thanks_purposes( array $saved ): array {
 	$purposes = $saved['purposes'] ?? null;
@@ -77,7 +78,20 @@ function no_thanks_purposes( array $saved ): array {
 		'description' => (string) ( $p['description'] ?? '' ),
 		'head'        => (string) ( $p['head'] ?? '' ),
 		'body'        => (string) ( $p['body'] ?? '' ),
+		'exempt'      => ! empty( $p['exempt'] ),
 	], (array) $purposes );
+}
+
+/**
+ * The purposes the banner asks about: those not exempt from consent, without the flag.
+ *
+ * @return list<array{id: string, label: string, description: string, head: string, body: string}>
+ */
+function no_thanks_asked( array $purposes ): array {
+	return array_values( array_map(
+		fn( $p ) => array_diff_key( $p, [ 'exempt' => 0 ] ),
+		array_filter( $purposes, fn( $p ) => ! $p['exempt'] )
+	) );
 }
 
 /**
@@ -95,19 +109,20 @@ function no_thanks_options(): array {
 }
 
 /**
- * The banner's version: a hash of the message and the purposes with their scripts. Visitors keep it
- * with their choice, and a new one asks them again.
+ * The banner's version: a hash of the message and the purposes it asks about, with their scripts.
+ * Visitors keep it with their choice, and a new one asks them again.
  */
 function no_thanks_revision( array $options ): string {
-	return substr( md5( $options['message'] . wp_json_encode( $options['purposes'] ) ), 0, 8 );
+	return substr( md5( $options['message'] . wp_json_encode( no_thanks_asked( $options['purposes'] ) ) ), 0, 8 );
 }
 
 /**
- * Whether the banner is on: some script waits for consent, or several purposes are set
- * (their blocked content may be in the pages, as `<template data-no-thanks="id">`).
+ * Whether the banner is on: some script waits for consent, or several purposes ask for it
+ * (their blocked content may be in the pages, as `<template data-no-thanks="id">`). Off when every
+ * purpose is exempt.
  */
 function no_thanks_active(): bool {
-	$purposes = no_thanks_options()['purposes'];
+	$purposes = no_thanks_asked( no_thanks_options()['purposes'] );
 	$scripts  = implode( '', array_map( fn( $p ) => $p['head'] . $p['body'], $purposes ) );
 	return '' !== trim( $scripts ) || count( $purposes ) > 1;
 }

@@ -1,9 +1,10 @@
 ---
 id: TASK-3
 title: 'Option: audience measurement exempt from consent'
-status: To decide
+status: Done
 assignee: []
 created_date: '2026-11-23T23:12:37Z'
+updated_date: '2026-11-30T02:44:43Z'
 labels: []
 dependencies: []
 ordinal: 3000
