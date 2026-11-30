@@ -16,3 +16,7 @@ The project site, published by GitHub Pages at https://corentingautier.dev/no-th
 ## Live demo
 
 The banner is the published one (jsDelivr, `no-thanks.js@0`, purposes build), themed through `--no-thanks-*` on `.no-thanks`. Three made-up purposes run `ran(id)` from `<template data-no-thanks>`, which flips the « Blocked » labels of the demo list to « Ran ».
+
+## SEO
+
+Target keywords: « CMP », « consent management platform », « cookie consent », « GDPR », « WordPress cookie plugin », and the big CMPs' names (as « alternative to »). They sit in the title, the meta and Open Graph descriptions, the hero, the weight section and the `#faq` section. The head holds two JSON-LD blocks: `SoftwareApplication` (with `keywords`) and `FAQPage`, whose answers must stay identical to the visible FAQ.

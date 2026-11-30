@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>No Thanks: an ultra-light cookie consent banner</title>
-<meta name="description" content="Free, open source cookie consent banner: about 3 KB gzipped, no dependency, no cookie. Respects Do Not Track and Global Privacy Control. JavaScript library and WordPress plugin.">
+<title>No Thanks: a free, open source 3 KB CMP and cookie consent banner</title>
+<meta name="description" content="Free, open source CMP (consent management platform) for GDPR cookie consent: 3 KB, no dependency, no cookie, respects Do Not Track and GPC. For any site or WordPress.">
 <meta name="author" content="Corentin Gautier">
 <link rel="canonical" href="https://corentingautier.dev/no-thanks/">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#111110">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="No Thanks">
-<meta property="og:title" content="No Thanks: an ultra-light cookie consent banner">
-<meta property="og:description" content="Free, open source cookie consent banner: about 3 KB gzipped, no dependency, no cookie. Respects Do Not Track and Global Privacy Control. JavaScript library and WordPress plugin.">
+<meta property="og:title" content="No Thanks: a free, open source 3 KB CMP and cookie consent banner">
+<meta property="og:description" content="Free, open source CMP (consent management platform) for GDPR cookie consent: 3 KB, no dependency, no cookie, respects Do Not Track and GPC. For any site or WordPress.">
 <meta property="og:url" content="https://corentingautier.dev/no-thanks/">
 <meta property="og:image" content="https://corentingautier.dev/no-thanks/assets/social-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="No Thanks: a consent banner that weighs 3 KB">
+<meta property="og:image:alt" content="No Thanks: a consent management platform that weighs 3 KB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="google-site-verification" content="ZzQ0D93tWYmlaJGBHx_q1Hk4xZMRt_zgjYe9ATnlUfM" />
 <script type="application/ld+json">
@@ -25,10 +25,13 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "No Thanks",
-  "description": "Free, open source cookie consent banner: about 3 KB gzipped, no dependency, no cookie. Respects Do Not Track and Global Privacy Control. JavaScript library and WordPress plugin.",
+  "alternateName": "No Thanks CMP",
+  "description": "Free, open source CMP (consent management platform) for GDPR cookie consent: 3 KB, no dependency, no cookie, respects Do Not Track and GPC. For any site or WordPress.",
   "url": "https://corentingautier.dev/no-thanks/",
   "image": "https://corentingautier.dev/no-thanks/assets/social-preview.png",
   "applicationCategory": "DeveloperApplication",
+  "applicationSubCategory": "Consent management platform (CMP)",
+  "keywords": "CMP, consent management platform, cookie consent, cookie banner, GDPR, ePrivacy, CNIL, WordPress cookie plugin, open source CMP, lightweight CMP",
   "operatingSystem": "Any web browser, WordPress",
   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
   "codeRepository": "https://github.com/corentin-gautier/no-thanks",
@@ -45,6 +48,46 @@
     "Audience measurement exempt from consent (CNIL) runs without asking",
     "History of the banner versions, as consent proof",
     "Translatable with WPML and Polylang"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a CMP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A consent management platform (CMP) asks visitors whether a site may use cookies and trackers, keeps their answer, and holds the trackers back until they agree. Under the GDPR and the ePrivacy directive, a site needs one as soon as it loads audience measurement, embedded videos or ads that are not exempt. No Thanks is a CMP reduced to that job: one small banner, consent by purpose, blocked code that runs only once allowed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does No Thanks help with the GDPR and the CNIL guidelines?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is built on them: refusing is as easy as accepting, nothing runs before consent, choices are by purpose, the choice is asked again after 6 months or when the trackers change, and a link reopens the banner at any time. The WordPress plugin keeps each version of the banner as proof of consent. Compliance still depends on the site: which trackers it loads and what its privacy policy says."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "A lightweight alternative to Cookiebot, OneTrust or Axeptio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for sites that need a plain consent banner: it is up to 60 times lighter, makes one request, and has no account, subscription or cookie scan. It is also a self-hosted, open source alternative to tarteaucitron.js, Klaro or CookieConsent. It does not implement the IAB TCF, which ad networks running programmatic auctions require."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a WordPress cookie consent plugin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes: the plugin adds a settings page with one block per purpose, every text of the banner, a privacy policy suggestion, the history of the banner versions, and WPML and Polylang support. The CSS is inlined, so the banner costs one request."
+      }
+    }
   ]
 }
 </script>
@@ -141,6 +184,7 @@
       <li><a href="#weight">Weight</a></li>
       <li><a href="#features">Features</a></li>
       <li><a href="#install">Install</a></li>
+      <li><a href="#faq">FAQ</a></li>
       <li><a href="https://github.com/corentin-gautier/no-thanks/blob/main/CHANGELOG.md" rel="noopener" target="_blank">Changelog</a></li>
     </ul>
   </nav>
@@ -150,7 +194,7 @@
 <main id="top" numbered>
 
   <section class="hero" grid section>
-    <p class="hero__kicker" tag>Free and open source · JavaScript library · WordPress plugin</p>
+    <p class="hero__kicker" tag>Open source CMP · JavaScript library · WordPress plugin</p>
     <h1 class="hero__title" display>
       <span>A cookie consent</span>
       <span>banner that weighs</span>
@@ -163,7 +207,7 @@
       <li><span tag>license</span><strong>GPL-3.0</strong></li>
     </ul>
     <div class="hero__text">
-      <p>No Thanks is a free, open source consent banner: about 3.3 KB gzipped with its CSS, no dependency, and no cookie of its own. Do Not Track and Global Privacy Control count as a refusal. « No thanks » and « OK » weigh the same. For any site, or as a WordPress plugin.</p>
+      <p>No Thanks is a free, open source consent management platform (CMP) for GDPR cookie consent: about 3.3 KB gzipped with its CSS, no dependency, and no cookie of its own. Do Not Track and Global Privacy Control count as a refusal. « No thanks » and « OK » weigh the same. For any site, or as a WordPress plugin.</p>
       <div class="actions" flex="wrap center">
         <a class="button" flex="inline center" href="#install">Install</a>
         <a class="button button--ghost" flex="inline center" href="#try">Try the banner</a>
@@ -220,7 +264,7 @@
   <section id="weight" grid="band" section band>
     <div class="sec-head">
       <h2 section-title>What a visitor downloads</h2>
-      <p>For the banner on a first visit, compressed. One request: the WordPress plugin inlines the CSS.</p>
+      <p>No Thanks against the usual consent management platforms: the banner on a first visit, compressed. One request: the WordPress plugin inlines the CSS.</p>
     </div>
 
     <table class="weight">
@@ -383,6 +427,44 @@ document.addEventListener('no-thanks:change', (e) =&gt; {
   console.log(e.detail.consent, e.detail.purposes);
 });</code></pre>
           <p>Theming: <code>--no-thanks-bg</code>, <code>-color</code>, <code>-accent</code>, <code>-accent-color</code>, <code>-radius</code>, <code>-shadow</code>, <code>-offset</code>, <code>-ok</code> and <code>-some</code>.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+  <div grid><svg class="rule" data-rule></svg></div>
+
+  <section id="faq" grid section>
+    <div class="sec-head">
+      <h2 section-title>Questions</h2>
+      <p>About consent management platforms, the GDPR, and where No Thanks fits.</p>
+    </div>
+
+    <ul class="rows">
+      <li id="what-is-a-cmp">
+        <div class="row__head" flex="center"><svg width="64" height="64" data-sign="hexagon"></svg><h3 class="row__title">What is a CMP?</h3></div>
+        <div class="row__body">
+          <p>A consent management platform (CMP) asks visitors whether a site may use cookies and trackers, keeps their answer, and holds the trackers back until they agree. Under the GDPR and the ePrivacy directive, a site needs one as soon as it loads audience measurement, embedded videos or ads that are not exempt.</p>
+          <p>No Thanks is a CMP reduced to that job: one small banner, consent by purpose, blocked code that runs only once allowed.</p>
+        </div>
+      </li>
+      <li id="gdpr">
+        <div class="row__head" flex="center"><svg width="64" height="64" data-sign="diamond"></svg><h3 class="row__title">Does No Thanks help with the GDPR and the CNIL guidelines?</h3></div>
+        <div class="row__body">
+          <p>It is built on them: refusing is as easy as accepting, nothing runs before consent, choices are by purpose, the choice is asked again after 6 months or when the trackers change, and a link reopens the banner at any time. The WordPress plugin keeps each version of the banner as proof of consent.</p>
+          <p>Compliance still depends on the site: which trackers it loads and what its privacy policy says.</p>
+        </div>
+      </li>
+      <li id="alternative">
+        <div class="row__head" flex="center"><svg width="64" height="64" data-sign="leaf"></svg><h3 class="row__title">A lightweight alternative to Cookiebot, OneTrust or Axeptio?</h3></div>
+        <div class="row__body">
+          <p>Yes, for sites that need a plain consent banner: it is up to 60 times lighter, makes one request, and has no account, subscription or cookie scan. It is also a self-hosted, open source alternative to tarteaucitron.js, Klaro or CookieConsent.</p>
+          <p>It does not implement the IAB TCF, which ad networks running programmatic auctions require.</p>
+        </div>
+      </li>
+      <li id="wordpress-cmp">
+        <div class="row__head" flex="center"><svg width="64" height="64" data-sign="wordpress"></svg><h3 class="row__title">Is there a WordPress cookie consent plugin?</h3></div>
+        <div class="row__body">
+          <p>Yes: the plugin adds a settings page with one block per purpose, every text of the banner, a privacy policy suggestion, the history of the banner versions, and WPML and Polylang support. The CSS is inlined, so the banner costs one request.</p>
         </div>
       </li>
     </ul>
