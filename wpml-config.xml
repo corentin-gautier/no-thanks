@@ -1,0 +1,28 @@
+<wpml-config>
+	<!-- The texts set in Settings › No Thanks, for WPML String Translation and Polylang (Languages › Translations) -->
+	<admin-texts>
+		<key name="no_thanks">
+			<key name="label"/>
+			<key name="message"/>
+			<key name="dnt"/>
+			<key name="refuse"/>
+			<key name="accept"/>
+			<key name="accept_anyway"/>
+			<key name="accepted"/>
+			<key name="refused"/>
+			<key name="chosen"/>
+			<key name="choose"/>
+			<key name="save"/>
+			<key name="link"/>
+			<key name="allowed"/>
+			<key name="some"/>
+			<key name="not_allowed"/>
+			<key name="purposes">
+				<key name="*">
+					<key name="label"/>
+					<key name="description"/>
+				</key>
+			</key>
+		</key>
+	</admin-texts>
+</wpml-config>

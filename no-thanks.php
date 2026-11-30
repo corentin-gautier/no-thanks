@@ -99,11 +99,25 @@ function no_thanks_asked( array $purposes ): array {
  *
  * @return array<string, mixed>
  */
-function no_thanks_options(): array {
-	$saved   = (array) get_option( 'no_thanks', [] );
+function no_thanks_options( ?array $saved = null ): array {
+	$saved ??= (array) get_option( 'no_thanks', [] );
 	$options = [ 'purposes' => no_thanks_purposes( $saved ) ];
 	foreach ( no_thanks_defaults() as $key => $default ) {
 		$options[ $key ] = ( $saved[ $key ] ?? '' ) ?: $default;
+	}
+	return $options;
+}
+
+/**
+ * The options in the site language, the one the settings are written in, even when the admin uses another.
+ *
+ * @return array<string, mixed>
+ */
+function no_thanks_site_options( ?array $saved = null ): array {
+	$switched = switch_to_locale( get_locale() );
+	$options  = no_thanks_options( $saved );
+	if ( $switched ) {
+		restore_previous_locale();
 	}
 	return $options;
 }
@@ -114,6 +128,16 @@ function no_thanks_options(): array {
  */
 function no_thanks_revision( array $options ): string {
 	return substr( md5( $options['message'] . wp_json_encode( no_thanks_asked( $options['purposes'] ) ) ), 0, 8 );
+}
+
+/**
+ * The version visitors get, the same in every language: computed when saving, from the texts in the site
+ * language (a translation plugin, WPML or Polylang, translates the saved texts on the fly).
+ * Computed here for settings saved before it was stored.
+ */
+function no_thanks_current_revision(): string {
+	$saved = (array) get_option( 'no_thanks', [] );
+	return $saved['revision'] ?? no_thanks_revision( no_thanks_site_options( $saved ) );
 }
 
 /**

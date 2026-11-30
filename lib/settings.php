@@ -89,6 +89,7 @@ function no_thanks_sanitize( $input ): array {
 	foreach ( [ 'label', 'refuse', 'accept', 'accept_anyway', 'accepted', 'refused', 'chosen', 'choose', 'save', 'link', 'allowed', 'some', 'not_allowed' ] as $key ) {
 		$clean[ $key ] = sanitize_text_field( $input[ $key ] ?? '' );
 	}
+	$clean['revision'] = no_thanks_revision( no_thanks_site_options( $clean ) );
 	return $clean;
 }
 

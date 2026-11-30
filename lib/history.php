@@ -16,21 +16,16 @@ function no_thanks_history(): array {
 }
 
 /**
- * Adds the current version when it differs from the last one. Computed in the site language, the one
- * visitors see, even when the admin uses another.
+ * Adds the current version when it differs from the last one, with its texts in the site language
+ * (with a translation plugin, the other languages show their translations of them).
  */
 function no_thanks_record(): void {
-	$switched = switch_to_locale( get_locale() );
-	$options  = no_thanks_options();
-	if ( $switched ) {
-		restore_previous_locale();
-	}
-
-	$revision = no_thanks_revision( $options );
+	$revision = no_thanks_current_revision();
 	$history  = no_thanks_history();
 	if ( $history && end( $history )['revision'] === $revision ) {
 		return;
 	}
+	$options   = no_thanks_site_options();
 	$history[] = [
 		'revision' => $revision,
 		'time'     => time(),
@@ -41,16 +36,14 @@ function no_thanks_record(): void {
 	update_option( 'no_thanks_history', $history, false );
 }
 
-// The settings, or the privacy page linked by the default message, changed
 add_action( 'add_option_no_thanks', 'no_thanks_record' );
 add_action( 'update_option_no_thanks', 'no_thanks_record' );
-add_action( 'update_option_wp_page_for_privacy_policy', 'no_thanks_record' );
 
 /**
  * The History section of the settings page, newest version first.
  */
 function no_thanks_history_section(): void {
-	no_thanks_record(); // A default text may have changed with a translation update
+	no_thanks_record(); // Settings saved before the history existed
 	$history = array_reverse( no_thanks_history() );
 	?>
 	<h2><?php esc_html_e( 'History', 'no-thanks' ); ?></h2>

@@ -108,12 +108,26 @@ $GLOBALS['opt'] = no_thanks_sanitize($in3);
 $check('exempt: no banner when all are exempt', !no_thanks_active());
 $GLOBALS['opt'] = $saved;
 
+// Translation plugins: the saved texts translated on the fly keep the version, wpml-config.xml lists them
+$o = no_thanks_sanitize(['purposes' => [['id' => 'audience', 'label' => 'Audience', 'description' => 'Stats', 'head' => '<script></script>']], 'message' => 'Hi']);
+$GLOBALS['opt'] = $o;
+$rev = no_thanks_current_revision();
+$GLOBALS['opt'] = array_merge($o, ['message' => 'Salut', 'purposes' => [['label' => 'Audience FR', 'description' => 'Stats FR'] + $o['purposes'][0]]]);
+$check('i18n: same version in every language', no_thanks_current_revision() === $rev && no_thanks_options()['message'] === 'Salut');
+$xml = simplexml_load_file($root . '/wpml-config.xml');
+$keys = fn($n) => array_map(fn($k) => (string) $k['name'], $n->xpath('key'));
+$top = $xml->{'admin-texts'}->key;
+$texts = array_diff(array_keys(no_thanks_defaults()), $keys($top));
+$check('i18n: every text in wpml-config.xml', (string) $top['name'] === 'no_thanks' && !$texts && $keys($top->xpath("key[@name='purposes']/key[@name='*']")[0]) === ['label', 'description']);
+$GLOBALS['opt'] = $saved;
+
 // History: one version per revision change, with the scripts
 $GLOBALS['opts'] = ['date_format' => 'Y-m-d', 'time_format' => 'H:i'];
 no_thanks_record(); no_thanks_record();
 $h = no_thanks_history();
 $check('history: first version recorded once', count($h) === 1 && $h[0]['revision'] === $cfg['revision'] && str_contains($h[0]['purposes'][0]['head'], 'matomo'));
 $GLOBALS['opt']['message'] = 'Hello';
+$GLOBALS['opt']['revision'] = no_thanks_revision(no_thanks_options());
 no_thanks_record();
 $h = no_thanks_history();
 $check('history: a new message adds a version', count($h) === 2 && $h[1]['message'] === 'Hello' && $h[1]['revision'] !== $h[0]['revision']);
