@@ -41,7 +41,10 @@
     "Do Not Track and Global Privacy Control count as a refusal",
     "Consent by purpose, never a list of cookies",
     "Blocked code runs only once the visitor agrees",
-    "WordPress plugin with a settings page and a privacy policy suggestion"
+    "WordPress plugin with a settings page and a privacy policy suggestion",
+    "Audience measurement exempt from consent (CNIL) runs without asking",
+    "History of the banner versions, as consent proof",
+    "Translatable with WPML and Polylang"
   ]
 }
 </script>
@@ -173,7 +176,7 @@
       <li><a href="#dnt"><strong>Do Not Track, GPC</strong><span>The browser's signal is a refusal</span></a></li>
       <li><a href="#purposes"><strong>By purpose</strong><span>Audience, videos, ads: never a list of cookies</span></a></li>
       <li><a href="#any-site"><strong>Any site</strong><span>npm, CDN, two tags</span></a></li>
-      <li><a href="#wordpress"><strong>WordPress</strong><span>Settings page, privacy policy text</span></a></li>
+      <li><a href="#wordpress"><strong>WordPress</strong><span>Settings page, consent history, WPML and Polylang</span></a></li>
     </ul>
   </section>
 
@@ -323,7 +326,10 @@ composer require cgsoft/no-thanks</code></pre>
           <ul>
             <li><code>&lt;template data-no-thanks="&lt;purpose id&gt;"&gt;</code> anywhere in the site holds code back for a purpose, an embedded video say.</li>
             <li><code>no_thanks_link()</code> prints the footer link. In a block footer, link to <code>#no-thanks</code>.</li>
+            <li>A purpose can be exempt from consent: audience measurement set up under the CNIL exemption (Matomo, say) runs without asking and stays out of the banner. No banner when every purpose is exempt.</li>
             <li>Settings › Privacy › Policy Guide gets a suggested text listing the purposes and the services found in their code.</li>
+            <li>Each version of the banner (message, purposes, scripts, date) is kept in the settings page, under the version code the visitor's browser stores with their choice: proof of what they agreed to.</li>
+            <li>Multilingual: WPML and Polylang translate every text (<code>wpml-config.xml</code>), and the version stays the same in every language.</li>
             <li>The <code>no_thanks_config</code> filter changes anything passed to the script.</li>
           </ul>
         </div>
