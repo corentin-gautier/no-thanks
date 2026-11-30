@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.6](https://github.com/corentin-gautier/no-thanks/compare/v0.1.5...v0.1.6) (2026-11-30)
+
+
+### Features
+
+* **plugin:** a purpose can be exempt from consent ([0ec9889](https://github.com/corentin-gautier/no-thanks/commit/0ec98894973090bb524f58c423f0f29d14981184))
+* **plugin:** keep a history of the banner versions as consent proof ([6d49676](https://github.com/corentin-gautier/no-thanks/commit/6d496762028b75cc914ed1c581d8219d9d287ab7))
+* **plugin:** texts translatable with WPML and Polylang ([a2f3e17](https://github.com/corentin-gautier/no-thanks/commit/a2f3e17e9de49165dd7bd203a264c3ed9c5eccef))
+* **site:** a themed hero drawing, the title in one typeface ([2e0a928](https://github.com/corentin-gautier/no-thanks/commit/2e0a928b565fa800d6ac5a4346433e9c3e79374c))
+* **site:** drop the hero waves, kept for the portfolio ([76315b8](https://github.com/corentin-gautier/no-thanks/commit/76315b8fc9a4ddbb1afa9ec6a8a9d1bf181f86ab))
+* **site:** move the site onto the shared design system ([1b235b1](https://github.com/corentin-gautier/no-thanks/commit/1b235b1a5aead57aefcefed95e9f2ee997973e40))
+* **site:** the shared Ko-fi support band, right after the hero ([6cf9ff5](https://github.com/corentin-gautier/no-thanks/commit/6cf9ff5b99338cd9276d9768a392e5ed35bfeb44))
+
+
+### Bug Fixes
+
+* **site:** the highlights back inside the hero, above the Ko-fi band ([8fdce17](https://github.com/corentin-gautier/no-thanks/commit/8fdce1772650f58180303310c090358ed56524a4))
+
 ### [0.1.5](https://github.com/corentin-gautier/no-thanks/compare/v0.1.4...v0.1.5) (2026-11-23)
 
 ### [0.1.4](https://github.com/corentin-gautier/no-thanks/compare/v0.1.3...v0.1.4) (2026-11-23)
