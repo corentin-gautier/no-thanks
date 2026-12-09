@@ -6,7 +6,7 @@
 defined( 'ABSPATH' ) || exit;
 
 add_action( 'wp_enqueue_scripts', function () {
-	if ( ! no_thanks_active() ) {
+	if ( no_thanks_admin_render() || ! no_thanks_active() ) {
 		return;
 	}
 
@@ -54,10 +54,21 @@ add_action( 'wp_enqueue_scripts', function () {
 } );
 
 /**
+ * Admin screens rendering the front end (the legacy widget previews, also built in REST requests):
+ * neither the banner nor the trackers there.
+ */
+function no_thanks_admin_render(): bool {
+	return is_admin() || defined( 'IFRAME_REQUEST' );
+}
+
+/**
  * Prints each purpose's HTML for a spot (`head` or `body`): inert in a <template> until the visitor agrees
  * to it, as is when the purpose is exempt from consent.
  */
 function no_thanks_print( string $spot ): void {
+	if ( no_thanks_admin_render() ) {
+		return;
+	}
 	foreach ( no_thanks_options()['purposes'] as $p ) {
 		if ( '' === trim( $p[ $spot ] ) ) {
 			continue;

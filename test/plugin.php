@@ -3,6 +3,7 @@
 define('ABSPATH', '/');
 $GLOBALS['opt'] = []; $GLOBALS['opts'] = ['date_format' => 'Y-m-d', 'time_format' => 'H:i']; $GLOBALS['actions'] = []; $GLOBALS['raw'] = true;
 function add_action($h, $f, $p = 10) { $GLOBALS['actions'][$h][] = $f; }
+function is_admin() { return $GLOBALS['admin'] ?? false; }
 function add_filter($h, $f, $p = 10) {}
 function apply_filters($h, $v) { return $v; }
 function __($s) { return $s; } function esc_html__($s) { return htmlspecialchars($s); } function esc_attr__($s) { return $s; }
@@ -74,6 +75,11 @@ foreach ($GLOBALS['actions']['wp_enqueue_scripts'] as $f) $f();
 $cfg = json_decode(substr($GLOBALS['inline'], strlen('window.noThanksConfig = '), -1), true);
 $check('front: purposes without scripts', count($cfg['purposes']) === 2 && !isset($cfg['purposes'][0]['head']) && $cfg['purposes'][0]['description'] === 'Matomo');
 $check('front: the build with purposes', $GLOBALS['script'] === 'dist/no-thanks-purposes.js');
+$GLOBALS['inline'] = null; $GLOBALS['admin'] = true;
+foreach ($GLOBALS['actions']['wp_enqueue_scripts'] as $f) $f();
+ob_start(); no_thanks_print('head'); $adminOut = ob_get_clean();
+$check('front: nothing on admin pages', $GLOBALS['inline'] === null && $adminOut === '');
+$GLOBALS['admin'] = false;
 $check('front: texts', $cfg['texts']['choose'] === 'Choose' && $cfg['texts']['some'] === 'Some cookies allowed');
 
 // Privacy text
