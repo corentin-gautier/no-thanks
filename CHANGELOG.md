@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.7](https://github.com/corentin-gautier/no-thanks/compare/v0.1.6...v0.1.7) (2026-12-09)
+
+
+### Features
+
+* **site:** target CMP and consent management platform keywords, add a FAQ ([885bee0](https://github.com/corentin-gautier/no-thanks/commit/885bee0dae787a53131b7fdc8e2b341004627d6b))
+
+
+### Bug Fixes
+
+* no banner nor trackers in admin renders of the front end (legacy widget previews) ([3994d91](https://github.com/corentin-gautier/no-thanks/commit/3994d91e21c5e8236c1228bb7a3ed22abe5c0006))
+* **site:** chips no longer pick up the list item spacing ([d4fb32e](https://github.com/corentin-gautier/no-thanks/commit/d4fb32e7a7bd957d5b289c611fa6a3cec7178849))
+
 ### [0.1.6](https://github.com/corentin-gautier/no-thanks/compare/v0.1.5...v0.1.6) (2026-11-30)
 
 
